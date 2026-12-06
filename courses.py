@@ -72,7 +72,7 @@ class LectureCourse(Course):
 
     def get_details(self):
         return (super().get_details() +
-                f"\n  Type: Lecture,  Room: {self.room} | "
+                f"\n  Type: Lecture,  Room: {self.room},  "
                 f"Hours/week: {self.get_weekly_hours()}")
 
 
@@ -86,7 +86,7 @@ class LabCourse(Course):
 
     def get_details(self):
         return (super().get_details() +
-                f"\n  Type: Lab | Lab fee: ${self.lab_fee} | "
+                f"\n  Type: Lab,  Lab fee: ${self.lab_fee},  "
                 f"Hours/week: {self.get_weekly_hours()}")
 
 
@@ -103,7 +103,7 @@ class CourseCatalog:
             raise ValueError(f"Course {code} does not exist.")
         return self.courses[code]
 
-    # ---- function 1: add_course ----
+    
     def add_course(self, code, title, capacity, prerequisites=None,
                    course_type="lecture"):
         code = validate_course_code(code)
@@ -125,7 +125,7 @@ class CourseCatalog:
         self.courses[code] = course
         return course
 
-    # ---- function 2: update_course ----
+    
     def update_course(self, code, title=None, capacity=None, instructor_id=None):
         course = self.get_course(code)
         if title:
@@ -145,11 +145,11 @@ class CourseCatalog:
             raise ValueError("Cannot delete a course that has students.")
         del self.courses[course.code]
 
-    # ---- function 3: get_course_details ----
+    
     def get_course_details(self, code):
         return self.get_course(code).get_details()   # polymorphic call
 
-    # ---- function 4: check_prerequisites (RECURSION) ----
+    
     def get_missing_prerequisites(self, code, completed_courses):
         
         missing = []
@@ -166,7 +166,7 @@ class CourseCatalog:
             raise ValueError(f"Cannot take {code}. Missing: {', '.join(missing)}")
         return True
 
-    # ---- function 5: get_available_courses (filter + lambda) ----
+    
     def get_available_courses(self, completed_courses=None):
         completed = completed_courses or []
         available = filter(
@@ -194,10 +194,7 @@ def load_sample_courses(catalog):
 #    main.py just calls them, ex add_course_menu(catalog)
 
 def ask_valid(prompt, check):
-    """
-    Keep asking until check(text) works.
-    If check() raises ValueError, print the message and ask again.
-    """
+    
     while True:
         try:
             return check(input(prompt))
@@ -291,19 +288,19 @@ if __name__ == "__main__":
     catalog = CourseCatalog()
     load_sample_courses(catalog)
 
-    print("--- Course details (polymorphism) ---")
+    print(" Course details (polymorphism) ")
     print(catalog.get_course_details("CS101"))
     print(catalog.get_course_details("CS102"))
 
-    print("\n--- Recursion: missing prerequisites for CS301 ---")
+    print("\n missing prerequisites for CS301 ")
     print("Nothing completed :", catalog.get_missing_prerequisites("CS301", []))
     print("CS101 completed   :", catalog.get_missing_prerequisites("CS301", ["CS101"]))
 
-    print("\n--- filter + lambda: available for a student who finished CS101 ---")
+    print("\n available for a student who finished CS101 ")
     for c in catalog.get_available_courses(["CS101"]):
         print(" ", c.code, "-", c.title)
 
-    print("\n--- Exceptions (try / except) ---")
+    print("\n Exceptions (try / except) ")
     tests = [
         lambda: catalog.add_course("C1", "Bad code", 10),          # regex
         lambda: catalog.add_course("CS101", "Duplicate", 10),      # duplicate
