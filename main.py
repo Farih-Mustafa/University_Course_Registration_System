@@ -1,4 +1,4 @@
-from University_Course_Registration_System.reports import reports,assign_grade
+from reports import reports,assign_grade
 
 def main():
     while True:
