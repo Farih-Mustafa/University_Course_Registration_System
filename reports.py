@@ -1,4 +1,4 @@
-from students import Student
+# from students import Student
 
 # validtion functions
 def id_validation(student_id):
@@ -23,7 +23,6 @@ def grade_validation(grade):
         return
     return grade
 
-
 def assign_grade():
     student = id_validation(input("Enter student ID: ").strip())
     if not student: 
@@ -40,29 +39,33 @@ def assign_grade():
     # assign after validate 
     student.grades[course_code] = grade
     
-
-    
-
-
 def reports():
     while True:
+        student = id_validation(input("Enter student ID: ").strip()) 
+        if not student:
+            return
+        
         print('''
 ========================================
              REPORTS
 ========================================
 
-1. Student Grade Report
-2. Student GPA Report
-3. Available Seats Report
-4. Course Enrollment Report
-5. Student Ranking
-6. Back to Main Menu
+    1. Student Grade Report
+    2. Student GPA Report
+    3. Available Seats Report
+    4. Course Enrollment Report
+    5. Student Ranking
+    6. Back to Main Menu
 
 ========================================
 ''')
         choice = input("Enter choice: ").strip()
+
         if choice == '1':
-            generate_grade_report()
+            generate_grade_report(student)
+
+        elif choice == '2':
+            generate_gpa_report(student)
 
         elif choice == '6':
             break
@@ -76,9 +79,18 @@ def generate_grade_report(student):
         return
     print("Student has no grades")
 
+def generate_gpa_report():
+    pass
+
+def calculate_gpa():
+    pass
+
 def show_available_seats():
     pass
 
-    
-    
 
+def generate_enrollment_report():
+    pass
+
+def generate_student_ranking():
+    pass
