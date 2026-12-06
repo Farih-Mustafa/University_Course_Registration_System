@@ -2,12 +2,14 @@ import re
 
 COURSE_CODE_PATTERN = r"[A-Z]{2,4}\d{3}"
 
+
 def validate_course_code(code):
     code = str(code).strip().upper()
     if not re.fullmatch(COURSE_CODE_PATTERN, code):
         raise ValueError(f"Invalid course code '{code}'. Example: CS101")
     return code
-unsesary = 2
+
+
 #  Course base class
 class Course:
     def __init__(self, code, title, capacity, prerequisites=None):
@@ -37,11 +39,11 @@ class Course:
         self.enrolled_students.remove(student_id)
 
     def __iter__(self):
-        #Iterator: lets us write  for student_id in course:
+        # Iterator: lets us write  for student_id in course:
         return iter(self.enrolled_students)
 
-    # ---- methods that the subclasses OVERRIDE (polymorphism) ----
-    def get_weekly_hours(self):
+    #  method that the subclasses OVERRIDE (polymorphism) ----
+    def get_credit_hours(self):
         return 3
 
     def get_details(self):
@@ -51,7 +53,6 @@ class Course:
                 f"  Seats: {self.available_seats()} free of {self.capacity}")
 
 
-
 # Subclasses
 
 class LectureCourse(Course):
@@ -59,13 +60,13 @@ class LectureCourse(Course):
         super().__init__(code, title, capacity, prerequisites)
         self.room = room
 
-    def get_weekly_hours(self):
+    def get_credit_hours(self):
         return 3
 
     def get_details(self):
         return (super().get_details() +
                 f"\n  Type: Lecture,  Room: {self.room},  "
-                f"Hours/week: {self.get_weekly_hours()}")
+                f"Credit hours: {self.get_credit_hours()}")
 
 
 class LabCourse(Course):
@@ -73,14 +74,13 @@ class LabCourse(Course):
         super().__init__(code, title, capacity, prerequisites)
         self.lab_fee = lab_fee
 
-    def get_weekly_hours(self):
-        return 5            # labs take more hours than lectures
+    def get_credit_hours(self):
+        return 5            # labs count for more credit hours than lectures
 
     def get_details(self):
         return (super().get_details() +
                 f"\n  Type: Lab,  Lab fee: ${self.lab_fee},  "
-                f"Hours/week: {self.get_weekly_hours()}")
-
+                f"Credit hours: {self.get_credit_hours()}")
 
 
 #  CourseCatalog: owns the dictionary {code: Course}
@@ -95,7 +95,6 @@ class CourseCatalog:
             raise ValueError(f"Course {code} does not exist.")
         return self.courses[code]
 
-    
     def add_course(self, code, title, capacity, prerequisites=None,
                    course_type="lecture"):
         code = validate_course_code(code)
@@ -117,7 +116,6 @@ class CourseCatalog:
         self.courses[code] = course
         return course
 
-    
     def update_course(self, code, title=None, capacity=None, instructor_id=None):
         course = self.get_course(code)
         if title:
@@ -137,13 +135,10 @@ class CourseCatalog:
             raise ValueError("Cannot delete a course that has students.")
         del self.courses[course.code]
 
-    
     def get_course_details(self, code):
         return self.get_course(code).get_details()   # polymorphic call
 
-    
     def get_missing_prerequisites(self, code, completed_courses):
-        
         missing = []
         for prereq in self.get_course(code).prerequisites:
             if prereq not in completed_courses:
@@ -158,7 +153,6 @@ class CourseCatalog:
             raise ValueError(f"Cannot take {code}. Missing: {', '.join(missing)}")
         return True
 
-    
     def get_available_courses(self, completed_courses=None):
         completed = completed_courses or []
         available = filter(
@@ -170,9 +164,8 @@ class CourseCatalog:
         return sorted(available, key=lambda c: c.code)
 
 
-
 #  Sample data (call this from main.py to start with 5 courses)
-# 
+
 def load_sample_courses(catalog):
     catalog.add_course("CS101", "Intro to Programming", 30)
     catalog.add_course("MATH101", "Calculus I", 40)
@@ -181,12 +174,10 @@ def load_sample_courses(catalog):
     catalog.add_course("CS301", "Algorithms", 25, ["CS201", "MATH101"])
 
 
-
 # User input functions: they RE-ASK when the input is wrong
 #    main.py just calls them, ex add_course_menu(catalog)
 
 def ask_valid(prompt, check):
-    
     while True:
         try:
             return check(input(prompt))
