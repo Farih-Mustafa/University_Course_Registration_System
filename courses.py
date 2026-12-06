@@ -1,22 +1,14 @@
-
 import re
-
-
-
 
 COURSE_CODE_PATTERN = r"[A-Z]{2,4}\d{3}"
 
-
 def validate_course_code(code):
-    """Return the code in capital letters, or raise ValueError."""
     code = str(code).strip().upper()
     if not re.fullmatch(COURSE_CODE_PATTERN, code):
         raise ValueError(f"Invalid course code '{code}'. Example: CS101")
     return code
-
-
+unsesary = 2
 #  Course base class
-
 class Course:
     def __init__(self, code, title, capacity, prerequisites=None):
         self.code = validate_course_code(code)
