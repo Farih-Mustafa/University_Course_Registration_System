@@ -1,4 +1,5 @@
-from reports import reports,assign_grade
+from reports import reports
+from assign_grade import assign_grade
 
 def main():
     while True:
