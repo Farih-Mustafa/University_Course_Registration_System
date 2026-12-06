@@ -53,11 +53,22 @@ def generate_grade_report(student):
     print("Student has no grades")
 
 def generate_gpa_report(student):
-    gpa = calculate_gpa(student)
+    student_id = student.id
+    student_name = student.name
+    grades = student.grades
+    if not grades:
+        print("Student has no grades yet")
+        return
+
+    total_courses = len(grades)
+    total_credits = sum()
+    gpa = calculate_gpa(grades)
     
 
-def calculate_gpa(student):
-    grades = student.grades
+
+    
+
+def calculate_gpa(grades):
     gpa = 0.0
     for course,grade in grades.items():
         grade_point = convert_to_letter_grade(grade)
