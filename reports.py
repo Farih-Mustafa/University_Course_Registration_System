@@ -1,4 +1,5 @@
-from assign_grade import id_validation, grade_validation, course_code_validation
+from assign_grade import id_validation, grade_validation, course_code_validation, convert_to_letter_grade
+from courses import Course
 
 def reports():
     while True:
@@ -46,16 +47,24 @@ def reports():
 def generate_grade_report(student):
     if student.grades:
         print(f"Student: {student.name}")
-        for sub,grade in student.grades.items():
-            print(f"{sub}: {grade}")
+        for course,grade in student.grades.items():
+            print(f"{course}: {grade}")
         return
     print("Student has no grades")
 
-def generate_gpa_report():
-    pass
+def generate_gpa_report(student):
+    gpa = calculate_gpa(student)
+    
 
-def calculate_gpa():
-    pass
+def calculate_gpa(student):
+    grades = student.grades
+    gpa = 0.0
+    for course,grade in grades.items():
+        grade_point = convert_to_letter_grade(grade)
+        course_hours = Course.hours
+        gpa = (grade_point * course_hours)/course_hours
+    return 0.0
+    
 
 def show_available_seats():
     pass

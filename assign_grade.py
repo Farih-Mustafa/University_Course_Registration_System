@@ -38,3 +38,18 @@ def assign_grade():
 
     # assign after validate 
     student.grades[course_code] = grade
+
+def convert_to_letter_grade(grade):
+    if grade >= 90:
+        return 4.0
+    elif grade >= 80:
+        return 3.0
+    elif grade >= 70:
+        return 2.0
+    elif grade >= 60:
+        return 1.0 
+    else:
+        return 0.0
+     
+        
+     
