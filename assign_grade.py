@@ -1,8 +1,8 @@
-# from students import Student
+from people import search_student
 
 # validtion functions
 def id_validation(student_id):
-    student = Student.search_student(student_id)
+    student = search_student(student_id)
     if not student:
             print("Student not found")
             return 
@@ -15,20 +15,21 @@ def course_code_validation(course_code, student):
 def grade_validation(grade):
     try:
         grade = float(grade)
-        if grade < 0 or grade > 100:
+        if not 0 <= grade <= 100:
             print("invalid grade, must be between (0-100)")
             return
     except ValueError:
         print("invald grade")
         return
     return grade
+
 # main assign grade function
 def assign_grade():
     student = id_validation(input("Enter student ID: ").strip())
     if not student: 
         return
     
-    course_code = course_code_validation((input("Enter course code: ").strip()), student)
+    course_code = course_code_validation((input("Enter course code: ").strip().upper()), student)
     if not course_code:
         return
     
@@ -39,7 +40,7 @@ def assign_grade():
     # assign after validate 
     student.grades[course_code] = grade
 
-def convert_to_letter_grade(grade):
+def convert_to_grade_points(grade):
     if grade >= 90:
         return 4.0
     elif grade >= 80:

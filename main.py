@@ -1,7 +1,15 @@
-from reports import reports
+from people import register_student
+from courses import CourseCatalog, load_sample_courses, add_course_menu
+from registration import RegistrationSystem
 from assign_grade import assign_grade
+from reports import reports
+
 
 def main():
+    catalog = CourseCatalog()          # الكتالوج الوحيد في البرنامج
+    load_sample_courses(catalog)
+    system = RegistrationSystem(catalog)
+
     while True:
         print('''
 ========================================
@@ -18,24 +26,27 @@ def main():
 ========================================
     ''')
         choice = input("Enter your choice: ").strip()
-        if choice == '1':
-            pass
-        elif choice == '2':
-            pass
-        elif choice == '3':
-            pass
-        elif choice == '4':
-            pass 
-        elif choice == '5':
-            pass
-        elif choice == '6':
-            assign_grade()
-        elif choice == '7':
-            reports()
-        elif choice == '8':
-            break
-        else:
-            print(f"invalid input")
+        try:
+            if choice == '1':
+                register_student()
+            elif choice == '2':
+                add_course_menu(catalog)
+            elif choice == '3':
+                system.enroll_student()
+            elif choice == '4':
+                system.drop_course() 
+            elif choice == '5':
+                system.show_schedule()
+            elif choice == '6':
+                assign_grade()
+            elif choice == '7':
+                reports(catalog)
+            elif choice == '8':
+                break
+            else:
+                print("Invalid choice, please enter a number from 1 to 8.")
+        except ValueError as error:
+            print("Error:", error)
 
 if __name__ == "__main__":
     main()
