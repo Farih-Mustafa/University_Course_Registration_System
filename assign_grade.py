@@ -1,6 +1,6 @@
 from people import search_student
 
-# validtion functions
+# ---------- Validation functions ----------
 def id_validation(student_id):
     student = search_student(student_id)
     if not student:
@@ -23,7 +23,7 @@ def grade_validation(grade):
         return
     return grade
 
-# main assign grade function
+# ----------  main function to assing a grade ----------
 def assign_grade():
     student = id_validation(input("Enter student ID: ").strip())
     if not student: 
@@ -39,7 +39,7 @@ def assign_grade():
 
     # assign after validate 
     student.grades[course_code] = grade
-
+# ---------- tool to convert the score to points grade ----------
 def convert_to_grade_points(grade):
     if grade >= 90:
         return 4.0

@@ -3,11 +3,12 @@ from courses import CourseCatalog, load_sample_courses, add_course_menu
 from registration import RegistrationSystem
 from assign_grade import assign_grade
 from reports import reports
+from sample_data import load_sample_data
 
 
 def main():
-    catalog = CourseCatalog()          # الكتالوج الوحيد في البرنامج
-    load_sample_courses(catalog)
+    catalog = CourseCatalog()
+    load_sample_data(catalog)
     system = RegistrationSystem(catalog)
 
     while True:

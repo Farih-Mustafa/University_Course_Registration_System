@@ -49,7 +49,7 @@ def generate_grade_report(student):
         print(f"   {course_code}: {grade}")
 
 
-# ---------- GPA calculation (used by reports 2 and 5) ----------
+# ---------- 2. GPA report ----------
 def calculate_gpa(student, catalog):
     """returns (gpa, total_credits) - gpa is None if no grades"""
     total_credits = 0
@@ -62,8 +62,6 @@ def calculate_gpa(student, catalog):
         return None, 0
     return total_points / total_credits, total_credits
 
-
-# ---------- 2. GPA report ----------
 def generate_gpa_report(student, catalog):
     gpa, total_credits = calculate_gpa(student, catalog)
     if gpa is None:
@@ -103,7 +101,7 @@ def generate_enrollment_report(catalog):
               f"({len(course.enrolled_students)}/{course.capacity})")
         if not course.enrolled_students:
             print("   No students enrolled.")
-        for student_id in course:                 # Iterator from courses.py
+        for student_id in course:               
             student = search_student(student_id)
             name = student.name if student else "Unknown"
             print(f"   {student_id} - {name}")
