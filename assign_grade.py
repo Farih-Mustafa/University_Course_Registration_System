@@ -39,6 +39,7 @@ def assign_grade():
 
     # assign after validate 
     student.grades[course_code] = grade
+    print(f"Grade {grade} saved for {student.name} in {course_code}.")
 # ---------- tool to convert the score to points grade ----------
 def convert_to_grade_points(grade):
     if grade >= 90:

@@ -1,5 +1,5 @@
 from people import register_student
-from courses import CourseCatalog, load_sample_courses, add_course_menu
+from courses import CourseCatalog, add_course_menu
 from registration import RegistrationSystem
 from assign_grade import assign_grade
 from reports import reports

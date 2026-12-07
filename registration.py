@@ -77,7 +77,10 @@ class RegistrationSystem:
                 raise ValueError(
                     "Student is not enrolled in this course."
                 )
-
+            if course.code in student.grades:
+                raise ValueError(
+                    "Cannot drop a course that already has a grade.")
+            
             student.enrolled_courses.remove(course.code)
             course.remove_student(student.student_id)
 
