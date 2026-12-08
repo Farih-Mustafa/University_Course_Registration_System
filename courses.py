@@ -55,7 +55,7 @@ class Course:
     def get_credit_hours(self):
         return self.credit_hours
 
-    # ---- method that the subclasses OVERRIDE ----
+    # method that the subclasses use
     def get_details(self):
         prereq = ", ".join(self.prerequisites) or "None"
         return (f"{self.code} - {self.title}\n"
@@ -88,7 +88,6 @@ class LabCourse(Course):
                 f"\n  Type: Lab,  Lab fee: ${self.lab_fee}")
 
 
-# ---- CourseCatalog ----
 
 class CourseCatalog:
     def __init__(self):
@@ -142,7 +141,7 @@ class CourseCatalog:
             course.credit_hours = validate_credit_hours(credit_hours)
         return course
 
-    # ---- delete ----
+    # delete
     def remove_course(self, code):
         course = self.get_course(code)
         if course.enrolled_students:

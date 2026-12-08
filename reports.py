@@ -53,7 +53,7 @@ def reports(catalog, instructor):
             print("Invalid choice")
 
 
-# ---------- 1. Grade report ----------
+#Grade report
 def generate_grade_report(student):
     if not student.grades:
         print("Student has no grades yet.")
@@ -63,7 +63,7 @@ def generate_grade_report(student):
         print(f"   {course_code}: {grade}")
 
 
-# ---------- 2. GPA report ----------
+# GPA report 
 def calculate_gpa(student, catalog):
     """returns (gpa, total_credits) - gpa is None if no grades"""
     total_credits = 0

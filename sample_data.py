@@ -1,5 +1,4 @@
-# =====================================================
-#  sample_data.py
+
 #  All sample data of the system (courses, instructors,
 #  students, enrollments and grades).
 #  main.py calls:  load_sample_data(catalog)
@@ -8,7 +7,7 @@
 #    Students    : 1001 / 1111   1002 / 2222   1003 / 3333   1004 / 4444
 #    Instructors : I101 / khaled123  (CS101, CS102, CS201, CS301)
 #                  I102 / hoda123    (MATH101)
-# =====================================================
+
 from people import Student, Instructor, students, instructors
 
 

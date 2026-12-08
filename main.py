@@ -5,7 +5,7 @@ from assign_grade import assign_grade
 from reports import reports, generate_grade_report, generate_gpa_report, generate_enrollment_report
 from sample_data import load_sample_data
 
-#------------------  STUDENT DASHBOARD - the student sees only his own data ------------------
+
 def student_dashboard(student, catalog, system):
     while True:
         print(f'''
@@ -44,7 +44,7 @@ def student_dashboard(student, catalog, system):
             print("Error:", error)
 
 
-#------------------  INSTRUCTOR DASHBOARD - admin permissions ------------------
+
 def instructor_dashboard(instructor, catalog):
     while True:
         print(f'''
@@ -89,7 +89,7 @@ def instructor_dashboard(instructor, catalog):
             print("Error:", error)
 
 
-#------------------  MAIN - login menu ------------------
+
 def main():
     catalog = CourseCatalog()
     load_sample_data(catalog)
