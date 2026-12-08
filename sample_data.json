@@ -1,0 +1,111 @@
+{
+  "courses": [
+    {
+      "code": "CS101",
+      "title": "Intro to Programming",
+      "capacity": 30,
+      "credit_hours": 3,
+      "prerequisites": [],
+      "type": "lecture",
+      "instructor_id": "I101"
+    },
+    {
+      "code": "MATH101",
+      "title": "Calculus I",
+      "capacity": 40,
+      "credit_hours": 3,
+      "prerequisites": [],
+      "type": "lecture",
+      "instructor_id": "I102"
+    },
+    {
+      "code": "CS102",
+      "title": "Programming Lab",
+      "capacity": 20,
+      "credit_hours": 4,
+      "prerequisites": ["CS101"],
+      "type": "lab",
+      "instructor_id": "I101"
+    },
+    {
+      "code": "CS201",
+      "title": "Data Structures",
+      "capacity": 25,
+      "credit_hours": 3,
+      "prerequisites": ["CS101"],
+      "type": "lecture",
+      "instructor_id": "I101"
+    },
+    {
+      "code": "CS301",
+      "title": "Algorithms",
+      "capacity": 25,
+      "credit_hours": 4,
+      "prerequisites": ["CS201", "MATH101"],
+      "type": "lecture",
+      "instructor_id": "I101"
+    }
+  ],
+  "instructors": [
+    {
+      "id": "I101",
+      "name": "Dr. Khaled Mostafa",
+      "college": "Engineering",
+      "email": "khaled@uni.edu",
+      "department": "Computer Science",
+      "password": "khaled123"
+    },
+    {
+      "id": "I102",
+      "name": "Dr. Hoda Samir",
+      "college": "Science",
+      "email": "hoda@uni.edu",
+      "department": "Mathematics",
+      "password": "hoda123"
+    }
+  ],
+  "students": [
+    {
+      "id": "1001",
+      "name": "Ahmed Ali",
+      "college": "Engineering",
+      "email": "ahmed@uni.edu",
+      "password": "1111"
+    },
+    {
+      "id": "1002",
+      "name": "Sara Mohamed",
+      "college": "Science",
+      "email": "sara@uni.edu",
+      "password": "2222"
+    },
+    {
+      "id": "1003",
+      "name": "Omar Hassan",
+      "college": "Engineering",
+      "email": "omar@uni.edu",
+      "password": "3333"
+    },
+    {
+      "id": "1004",
+      "name": "Mona Adel",
+      "college": "Arts",
+      "email": "mona@uni.edu",
+      "password": "4444"
+    }
+  ],
+  "enrollments": {
+    "1001": {
+      "CS101": 95,
+      "MATH101": 85,
+      "CS201": null
+    },
+    "1002": {
+      "CS101": 72,
+      "CS102": 65
+    },
+    "1003": {
+      "MATH101": 60
+    }
+  }
+}

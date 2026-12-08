@@ -1,4 +1,5 @@
 import re
+from sample_data import save_data
 
 class Person:
     def __init__(self, person_id, name, college, email,password):
@@ -93,6 +94,7 @@ def register_student():
 
     student = Student(student_id, name, college, email,password)
     students[student_id] = student
+    save_data()
     print("Student registered successfully.")
     return student
 
@@ -165,6 +167,7 @@ def add_instructor():
     )
 
     instructors[instructor_id] = instructor
+    save_data()
 
     print("Instructor added successfully.")
     return instructor

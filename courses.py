@@ -1,4 +1,5 @@
 import re
+from sample_data import save_data
 
 COURSE_CODE_PATTERN = r"[A-Z]{2,4}\d{3}"
 
@@ -243,6 +244,7 @@ def add_course_menu(catalog, instructor):
 
     catalog.add_course(code, title, capacity, credit_hours, prereqs, course_type,
                        instructor.instructor_id)
+    save_data(catalog)
     print(f"Course {code} added successfully.")
 
 
@@ -270,6 +272,7 @@ def update_course_menu(catalog, instructor):
     credit_hours = ask_valid("New credit hours (Enter to keep): ", optional_credit_hours)
 
     catalog.update_course(course.code, title, capacity, credit_hours=credit_hours)
+    save_data(catalog)
     print(f"Course {course.code} updated.")
 
 
@@ -280,6 +283,7 @@ def delete_course_menu(catalog, instructor):
         return
     try:
         catalog.remove_course(course.code)
+        save_data(catalog)
         print(f"Course {course.code} deleted.")
     except ValueError as error:               
         print("Error:", error)
