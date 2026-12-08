@@ -1,11 +1,12 @@
 import re
 
 class Person:
-    def __init__(self, person_id, name, college, email):
+    def __init__(self, person_id, name, college, email,password):
         self.person_id = person_id
         self.name = name
         self.college = college
         self.email = email
+        self.password = password
 
     def display_profile(self):
         print("ID:", self.person_id)
@@ -15,8 +16,8 @@ class Person:
 
 # Student Class
 class Student(Person):
-    def __init__(self, student_id, name, college, email):
-        super().__init__(student_id, name, college, email)
+    def __init__(self, student_id, name, college, email,password):
+        super().__init__(student_id, name, college, email,password)
         self.student_id = student_id
         self.enrolled_courses = []
         self.grades = {}
@@ -27,9 +28,10 @@ class Student(Person):
 
 # Instructor Class
 class Instructor(Person):
-    def __init__(self, instructor_id, name, college, email, department):
-        super().__init__(instructor_id, name, college, email)
+    def __init__(self, instructor_id, name, college, email, department,password):
+        super().__init__(instructor_id, name, college, email,password)
         self.department = department
+        self.instructor_id = instructor_id
 
     def display_profile(self):
         super().display_profile()
@@ -53,6 +55,7 @@ def register_student():
             print("Student already exists.")
             continue
         break
+
     while True:
         name = input("Enter Name: ").strip()
 
@@ -72,7 +75,7 @@ def register_student():
         break
 
     while True:
-        email = input("Enter Email: ").strip()
+        email = input("Enter Email: ")
         result = re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
         if result is None:
             print("Invalid Email.")
@@ -80,7 +83,15 @@ def register_student():
 
         break
 
-    student = Student(student_id, name, college, email)
+    while True:
+        password = input("Create Password: ").strip()
+
+        if password != "":
+         break
+
+        print("Password cannot be empty.")
+
+    student = Student(student_id, name, college, email,password)
     students[student_id] = student
     print("Student registered successfully.")
     return student
@@ -112,7 +123,7 @@ def add_instructor():
         break
 
     while True:
-        college = input("Enter College: ").strip()
+        college = input("Enter College: ")
 
         if college.strip() == "":
             print("College cannot be empty.")
@@ -122,7 +133,7 @@ def add_instructor():
 
 
     while True:
-        email = input("Enter Email: ").strip()
+        email = input("Enter Email: ")
 
         result = re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
 
@@ -131,11 +142,26 @@ def add_instructor():
             continue
 
         break
+    
+    while True:
+        department = input("Enter Department: ")
 
-    department = input("Enter Department: ").strip()
+        if department.strip() == "":
+            print("Department cannot be empty.")
+            continue
+
+        break
+
+    while True:
+        password = input("Create Password: ").strip()
+
+        if password != "":
+            break
+
+        print("Password cannot be empty.")
 
     instructor = Instructor(
-        instructor_id, name, college, email, department
+        instructor_id, name, college, email, department, password
     )
 
     instructors[instructor_id] = instructor
@@ -143,13 +169,71 @@ def add_instructor():
     print("Instructor added successfully.")
     return instructor
 
+#login student
+def login_student():
+    student_id = input("Enter Student ID: ").strip()
+
+    student = students.get(student_id)
+
+    if student is None:
+        print("Student not found.")
+        return None
+
+    for attempt in range(3):
+        password = input("Enter Password: ")
+
+        if student.password == password:
+            print("Student login successful.")
+            return student
+
+        else:
+            print("Wrong Password.")
+            print("Attempts remaining:", 2 - attempt)
+
+    print("Login failed. You have used all 3 attempts.")
+    return None
+
+# login instractor
+def login_instructor():
+    instructor_id = input("Enter Instructor ID: ").strip()
+
+    instructor = instructors.get(instructor_id)
+
+    if instructor is None:
+        print("Instructor not found.")
+        return None
+
+    for attempt in range(3):
+        password = input("Enter Password: ")
+
+        if instructor.password == password:
+            print("Instructor login successful.")
+            return instructor
+
+        else:
+            print("Wrong Password.")
+            print("Attempts remaining:", 2 - attempt)
+
+    print("Login failed. You have used all 3 attempts.")
+    return None
+
 # Search Student
 def search_student(student_id):
-    return students.get(student_id)
+    student = students.get(student_id)
+
+    if student is None:
+        return None
+
+    return student
 
 # Search Instructor
 def search_instructor(instructor_id):
-    return instructors.get(instructor_id)
+    instructor = instructors.get(instructor_id)
+
+    if instructor is None:
+        return None
+
+    return instructor
 
 # Display Profiles
 def display_profiles():

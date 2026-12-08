@@ -3,6 +3,11 @@
 #  All sample data of the system (courses, instructors,
 #  students, enrollments and grades).
 #  main.py calls:  load_sample_data(catalog)
+#
+#  Test logins:
+#    Students    : 1001 / 1111   1002 / 2222   1003 / 3333   1004 / 4444
+#    Instructors : I101 / khaled123  (CS101, CS102, CS201, CS301)
+#                  I102 / hoda123    (MATH101)
 # =====================================================
 from people import Student, Instructor, students, instructors
 
@@ -20,25 +25,26 @@ def load_sample_instructors(catalog):
     # (id, name, college, email, department, courses they teach)
     sample = [
         ("I101", "Dr. Khaled Mostafa", "Engineering", "khaled@uni.edu", "Computer Science",
-         ["CS101", "CS102", "CS201", "CS301"]),
+         "khaled123", ["CS101", "CS102", "CS201", "CS301"]),
         ("I102", "Dr. Hoda Samir", "Science", "hoda@uni.edu", "Mathematics",
-         ["MATH101"]),
+         "hoda123", ["MATH101"]),
     ]
-    for instructor_id, name, college, email, department, course_codes in sample:
-        instructors[instructor_id] = Instructor(instructor_id, name, college, email, department)
+    for instructor_id, name, college, email, department, password, course_codes in sample:
+        instructors[instructor_id] = Instructor(instructor_id, name, college, email,
+                                                department, password)
         for code in course_codes:
             catalog.update_course(code, instructor_id=instructor_id)
 
 
 def load_sample_students():
     sample = [
-        ("1001", "Ahmed Ali",    "Engineering", "ahmed@uni.edu"),
-        ("1002", "Sara Mohamed", "Science",     "sara@uni.edu"),
-        ("1003", "Omar Hassan",  "Engineering", "omar@uni.edu"),
-        ("1004", "Mona Adel",    "Arts",        "mona@uni.edu"),   # new student, no courses
+        ("1001", "Ahmed Ali",    "Engineering", "ahmed@uni.edu", "1111"),
+        ("1002", "Sara Mohamed", "Science",     "sara@uni.edu",  "2222"),
+        ("1003", "Omar Hassan",  "Engineering", "omar@uni.edu",  "3333"),
+        ("1004", "Mona Adel",    "Arts",        "mona@uni.edu",  "4444"),   # no courses
     ]
-    for student_id, name, college, email in sample:
-        students[student_id] = Student(student_id, name, college, email)
+    for student_id, name, college, email, password in sample:
+        students[student_id] = Student(student_id, name, college, email, password)
 
 
 def load_sample_enrollments(catalog):

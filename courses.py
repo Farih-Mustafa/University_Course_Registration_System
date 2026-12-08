@@ -11,7 +11,6 @@ def validate_course_code(code):
 
 
 def validate_credit_hours(hours):
-    # works with a number (3 or 1.5) or text from input() ("3" or "1.5")
     try:
         hours = float(hours)                    
     except ValueError:
@@ -28,9 +27,9 @@ class Course:
         self.title = title
         self.capacity = capacity
         self.credit_hours = validate_credit_hours(credit_hours)
-        self.prerequisites = prerequisites or []   # list of course codes
-        self.instructor_id = None                  # set later (see people.py)
-        self.enrolled_students = []                # list of student IDs
+        self.prerequisites = prerequisites or []   
+        self.instructor_id = None                  
+        self.enrolled_students = []                
 
     def available_seats(self):
         return self.capacity - len(self.enrolled_students)
@@ -51,13 +50,12 @@ class Course:
         self.enrolled_students.remove(student_id)
 
     def __iter__(self):
-        # Iterator: lets us write  for student_id in course:
         return iter(self.enrolled_students)
 
     def get_credit_hours(self):
         return self.credit_hours
 
-    # ---- method that the subclasses OVERRIDE (polymorphism) ----
+    # ---- method that the subclasses OVERRIDE ----
     def get_details(self):
         prereq = ", ".join(self.prerequisites) or "None"
         return (f"{self.code} - {self.title}\n"
@@ -90,7 +88,7 @@ class LabCourse(Course):
                 f"\n  Type: Lab,  Lab fee: ${self.lab_fee}")
 
 
-#  CourseCatalog: owns the dictionary {code: Course}
+# ---- CourseCatalog ----
 
 class CourseCatalog:
     def __init__(self):
@@ -103,7 +101,7 @@ class CourseCatalog:
         return self.courses[code]
 
     def add_course(self, code, title, capacity, credit_hours,
-                   prerequisites=None, course_type="lecture"):
+                   prerequisites=None, course_type="lecture", instructor_id=None):
         code = validate_course_code(code)
         if code in self.courses:
             raise ValueError(f"Course {code} already exists.")
@@ -121,8 +119,13 @@ class CourseCatalog:
         else:
             course = LectureCourse(code, title, capacity, credit_hours, prerequisites)
 
+        course.instructor_id = instructor_id
         self.courses[code] = course
         return course
+
+    def get_instructor_courses(self, instructor_id):
+        mine = filter(lambda c: c.instructor_id == instructor_id, self.courses.values())
+        return sorted(mine, key=lambda c: c.code)
 
     def update_course(self, code, title=None, capacity=None, instructor_id=None,
                       credit_hours=None):
@@ -147,7 +150,7 @@ class CourseCatalog:
         del self.courses[course.code]
 
     def get_course_details(self, code):
-        return self.get_course(code).get_details()   # polymorphic call
+        return self.get_course(code).get_details()   
 
     def get_missing_prerequisites(self, code, completed_courses):
         missing = []
@@ -175,8 +178,6 @@ class CourseCatalog:
         return sorted(available, key=lambda c: c.code)
 
 
-#  Sample data call this from main.py to start with 5 courses
-#  add_course(code, title, capacity, credit_hours, prerequisites, type)
 
 def load_sample_courses(catalog):
     catalog.add_course("CS101", "Intro to Programming", 30, 3)
@@ -186,8 +187,7 @@ def load_sample_courses(catalog):
     catalog.add_course("CS301", "Algorithms", 25, 4, ["CS201", "MATH101"])
 
 
-# User input functions: they re-ask when the input is wrong
-#    main.py just calls them, ex add_course_menu(catalog)
+
 
 def ask_valid(prompt, check):
     while True:
@@ -220,7 +220,7 @@ def lecture_or_lab(text):
     return text
 
 
-def add_course_menu(catalog):
+def add_course_menu(catalog, instructor):
     def new_code(text):
         code = validate_course_code(text)
         if code in catalog.courses:
@@ -242,16 +242,20 @@ def add_course_menu(catalog):
                         prerequisite_list)
     course_type = ask_valid("Type (lecture/lab): ", lecture_or_lab)
 
-    catalog.add_course(code, title, capacity, credit_hours, prereqs, course_type)
+    catalog.add_course(code, title, capacity, credit_hours, prereqs, course_type,
+                       instructor.instructor_id)
     print(f"Course {code} added successfully.")
 
 
-def update_course_menu(catalog):
-    course = ask_valid("Course code to update: ", catalog.get_course)  # re-asks if not found
+def update_course_menu(catalog, instructor):
+    course = ask_valid("Course code to update: ", catalog.get_course)  
+    if course.instructor_id != instructor.instructor_id:
+        print("You can only update your own courses.")
+        return
 
     def optional_capacity(text):
         if not text.strip():
-            return None                      # Enter = keep the old value
+            return None                      
         number = positive_number(text)
         if number < len(course.enrolled_students):
             raise ValueError(f"{len(course.enrolled_students)} students are already enrolled.")
@@ -259,7 +263,7 @@ def update_course_menu(catalog):
 
     def optional_credit_hours(text):
         if not text.strip():
-            return None                      # Enter = keep the old value
+            return None                      
         return validate_credit_hours(text)
 
     title = input("New title (Enter to keep): ").strip() or None
@@ -270,56 +274,18 @@ def update_course_menu(catalog):
     print(f"Course {course.code} updated.")
 
 
-def delete_course_menu(catalog):
+def delete_course_menu(catalog, instructor):
     course = ask_valid("Course code to delete: ", catalog.get_course)
+    if course.instructor_id != instructor.instructor_id:
+        print("You can only delete your own courses.")
+        return
     try:
         catalog.remove_course(course.code)
         print(f"Course {course.code} deleted.")
-    except ValueError as error:               # e.g. the course still has students
+    except ValueError as error:               
         print("Error:", error)
 
 
 def show_course_menu(catalog):
     course = ask_valid("Course code: ", catalog.get_course)
     print(course.get_details())
-
-
-#  test
-
-if __name__ == "__main__":
-    catalog = CourseCatalog()
-    load_sample_courses(catalog)
-
-    print(" Course details (polymorphism) ")
-    print(catalog.get_course_details("CS101"))
-    print(catalog.get_course_details("CS102"))
-
-    print("\n missing prerequisites for CS301 ")
-    print("Nothing completed :", catalog.get_missing_prerequisites("CS301", []))
-    print("CS101 completed   :", catalog.get_missing_prerequisites("CS301", ["CS101"]))
-
-    print("\n available for a student who finished CS101 ")
-    for c in catalog.get_available_courses(["CS101"]):
-        print(" ", c.code, "-", c.title)
-
-    print("\n Exceptions (try / except) ")
-    tests = [
-        lambda: catalog.add_course("C1", "Bad code", 10, 3),            # regex
-        lambda: catalog.add_course("CS101", "Duplicate", 10, 3),        # duplicate
-        lambda: catalog.add_course("CS150", "Bad hours", 10, 0),        # credit hours too low
-        lambda: catalog.add_course("CS151", "Bad hours", 10, "abc"),    # credit hours not a number
-        lambda: catalog.check_prerequisites("CS301", ["CS101"]),        # prerequisite
-        lambda: catalog.get_course("HIST999"),                          # not found
-    ]
-    for test in tests:
-        try:
-            test()
-        except ValueError as error:
-            print("Error:", error)
-
-    course = catalog.update_course("CS201", capacity=1)
-    course.add_student("S1")
-    try:
-        course.add_student("S2")                                        # full course
-    except ValueError as error:
-        print("Error:", error)
