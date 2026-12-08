@@ -3,7 +3,7 @@ from gettext import Catalog
 from people import search_student
 from sample_data import save_data
 
-# ---------- Validation functions ----------
+# Validation functions 
 def id_validation(student_id):
     student = search_student(student_id)
     if not student:
@@ -37,7 +37,7 @@ def course_owner_validation(course_code, instructor, catalog):
     return course.code
 
 
-# ----------  main function to assing a grade ----------
+#main function to assign a grade
 def assign_grade(instructor, catalog):
     student = id_validation(input("Enter student ID: ").strip())
     if not student:
@@ -56,7 +56,7 @@ def assign_grade(instructor, catalog):
     save_data(catalog)
     print(f"Grade {grade} saved for {student.name} in {course_code}.")
 
-    # ---------- tool to convert the score to points grade ----------
+    # tool to convert the score to points grade
 def convert_to_grade_points(grade):
     if grade >= 90:
         return 4.0
