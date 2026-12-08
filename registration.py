@@ -31,13 +31,11 @@ class RegistrationSystem:
         ]
 
     # Enroll Student
-    def enroll_student(self):
+    def enroll_student(self, student):
 
-        student_id = input("Enter Student ID: ").strip()
         course_code = input("Enter Course Code: ").strip().upper()
 
         try:
-            student = self.find_student(student_id)
             course = self.find_course(course_code)
 
             # Duplicate enrollment
@@ -64,23 +62,23 @@ class RegistrationSystem:
             print(e)
 
     # Drop Course
-    def drop_course(self):
+    def drop_course(self, student):
 
-        student_id = input("Enter Student ID: ").strip()
         course_code = input("Enter Course Code: ").strip().upper()
 
         try:
-            student = self.find_student(student_id)
             course = self.find_course(course_code)
 
             if course.code not in student.enrolled_courses:
                 raise ValueError(
                     "Student is not enrolled in this course."
                 )
+
             if course.code in student.grades:
                 raise ValueError(
-                    "Cannot drop a course that already has a grade.")
-            
+                    "Cannot drop a course that already has a grade."
+                )
+
             student.enrolled_courses.remove(course.code)
             course.remove_student(student.student_id)
 
@@ -90,27 +88,29 @@ class RegistrationSystem:
             print(e)
 
     # Show Schedule
-    def show_schedule(self):
+    def show_schedule(self, student):
 
-        student_id = input("Enter Student ID: ").strip()
+        print("\n===== STUDENT SCHEDULE =====")
 
-        try:
-            student = self.find_student(student_id)
+        if not student.enrolled_courses:
+            print("No courses enrolled.")
+            return
 
-            print("\n===== STUDENT SCHEDULE =====")
+        for course_code in self.process_schedule(student):
 
-            if not student.enrolled_courses:
-                print("No courses enrolled.")
-                return
+            course = self.find_course(course_code)
 
-            for course_code in self.process_schedule(student):
+            instructor = getattr(course, "instructor", "Not specified")
 
-                course = self.find_course(course_code)
+            if hasattr(instructor, "name"):
+                instructor = instructor.name
 
-                print(course.code, "-", course.title)
+            hours = getattr(course, "credit_hours", "Not specified")
 
-        except ValueError as e:
-            print(e)
+            print("\nCourse Code:", course.code)
+            print("Course Name:", course.title)
+            print("Credit Hours:", hours)
+            print("Instructor:", instructor)
 
     # Check Enrollment
     def check_enrollment(self):
