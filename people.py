@@ -1,8 +1,8 @@
 import re
-from sample_data import save_data
+
 
 class Person:
-    def __init__(self, person_id, name, college, email,password):
+    def __init__(self, person_id, name, college, email, password):
         self.person_id = person_id
         self.name = name
         self.college = college
@@ -15,10 +15,11 @@ class Person:
         print("College:", self.college)
         print("Email:", self.email)
 
+
 # Student Class
 class Student(Person):
-    def __init__(self, student_id, name, college, email,password):
-        super().__init__(student_id, name, college, email,password)
+    def __init__(self, student_id, name, college, email, password):
+        super().__init__(student_id, name, college, email, password)
         self.student_id = student_id
         self.enrolled_courses = []
         self.grades = {}
@@ -27,10 +28,11 @@ class Student(Person):
         super().display_profile()
         print("Enrolled Courses:", self.enrolled_courses)
 
+
 # Instructor Class
 class Instructor(Person):
-    def __init__(self, instructor_id, name, college, email, department,password):
-        super().__init__(instructor_id, name, college, email,password)
+    def __init__(self, instructor_id, name, college, email, department, password):
+        super().__init__(instructor_id, name, college, email, password)
         self.department = department
         self.instructor_id = instructor_id
 
@@ -43,9 +45,9 @@ class Instructor(Person):
 students = {}
 instructors = {}
 
+
 # Register Student
 def register_student():
-
     while True:
         student_id = input("Enter Student ID: ").strip()
         result = re.fullmatch(r"[0-9]{4}", student_id)
@@ -59,20 +61,16 @@ def register_student():
 
     while True:
         name = input("Enter Name: ").strip()
-
         if name.strip() == "":
             print("Name cannot be empty.")
             continue
-
         break
 
     while True:
         college = input("Enter College: ").strip()
-
         if college.strip() == "":
             print("College cannot be empty.")
             continue
-
         break
 
     while True:
@@ -81,85 +79,68 @@ def register_student():
         if result is None:
             print("Invalid Email.")
             continue
-
         break
 
     while True:
         password = input("Create Password: ").strip()
-
         if password != "":
-         break
-
+            break
         print("Password cannot be empty.")
 
-    student = Student(student_id, name, college, email,password)
+    student = Student(student_id, name, college, email, password)
     students[student_id] = student
+    from sample_data import save_data
     save_data()
     print("Student registered successfully.")
     return student
 
+
 # Add Instructor
 def add_instructor():
-
     while True:
         instructor_id = input("Enter Instructor ID: ").strip()
         result = re.fullmatch(r"I[0-9]{3}", instructor_id)
-
         if result is None:
             print("Invalid Instructor ID. Example: I101")
             continue
-
         if instructor_id in instructors:
             print("Instructor already exists.")
             continue
-
         break
 
     while True:
         name = input("Enter Name: ").strip()
-
         if name.strip() == "":
             print("Name cannot be empty.")
             continue
-
         break
 
     while True:
         college = input("Enter College: ")
-
         if college.strip() == "":
             print("College cannot be empty.")
             continue
-
         break
-
 
     while True:
         email = input("Enter Email: ")
-
         result = re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
-
         if result is None:
             print("Invalid Email.")
             continue
-
         break
-    
+
     while True:
         department = input("Enter Department: ")
-
         if department.strip() == "":
             print("Department cannot be empty.")
             continue
-
         break
 
     while True:
         password = input("Create Password: ").strip()
-
         if password != "":
             break
-
         print("Password cannot be empty.")
 
     instructor = Instructor(
@@ -167,12 +148,14 @@ def add_instructor():
     )
 
     instructors[instructor_id] = instructor
+    from sample_data import save_data
     save_data()
 
     print("Instructor added successfully.")
     return instructor
 
-#login student
+
+# login student
 def login_student():
     student_id = input("Enter Student ID: ").strip()
 
@@ -196,7 +179,8 @@ def login_student():
     print("Login failed. You have used all 3 attempts.")
     return None
 
-# login instractor
+
+# login instructor
 def login_instructor():
     instructor_id = input("Enter Instructor ID: ").strip()
 
@@ -220,6 +204,7 @@ def login_instructor():
     print("Login failed. You have used all 3 attempts.")
     return None
 
+
 # Search Student
 def search_student(student_id):
     student = students.get(student_id)
@@ -228,6 +213,7 @@ def search_student(student_id):
         return None
 
     return student
+
 
 # Search Instructor
 def search_instructor(instructor_id):
@@ -238,9 +224,9 @@ def search_instructor(instructor_id):
 
     return instructor
 
+
 # Display Profiles
 def display_profiles():
-
     print("All Students:")
 
     for student in students.values():

@@ -129,7 +129,7 @@ def generate_enrollment_report(catalog, instructor_id=None):
 
 
 
-#Ranking
+# ---------- 5. Ranking ----------
 def generate_student_ranking(catalog):
     ranking = []
     for student in students.values():

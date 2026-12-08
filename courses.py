@@ -1,5 +1,4 @@
 import re
-from sample_data import save_data
 
 COURSE_CODE_PATTERN = r"[A-Z]{2,4}\d{3}"
 
@@ -13,24 +12,24 @@ def validate_course_code(code):
 
 def validate_credit_hours(hours):
     try:
-        hours = float(hours)                    
+        hours = float(hours)
     except ValueError:
         raise ValueError("Credit hours must be a number.")
-    if not hours >= 1:                          
+    if not hours >= 1:
         raise ValueError("Credit hours cannot be less than 1.")
     return hours
 
 
-#  Course base class
+# Course base class
 class Course:
     def __init__(self, code, title, capacity, credit_hours, prerequisites=None):
         self.code = validate_course_code(code)
         self.title = title
         self.capacity = capacity
         self.credit_hours = validate_credit_hours(credit_hours)
-        self.prerequisites = prerequisites or []   
-        self.instructor_id = None                  
-        self.enrolled_students = []                
+        self.prerequisites = prerequisites or []
+        self.instructor_id = None
+        self.enrolled_students = []
 
     def available_seats(self):
         return self.capacity - len(self.enrolled_students)
@@ -87,7 +86,6 @@ class LabCourse(Course):
     def get_details(self):
         return (super().get_details() +
                 f"\n  Type: Lab,  Lab fee: ${self.lab_fee}")
-
 
 
 class CourseCatalog:
@@ -150,7 +148,7 @@ class CourseCatalog:
         del self.courses[course.code]
 
     def get_course_details(self, code):
-        return self.get_course(code).get_details()   
+        return self.get_course(code).get_details()
 
     def get_missing_prerequisites(self, code, completed_courses):
         missing = []
@@ -178,15 +176,12 @@ class CourseCatalog:
         return sorted(available, key=lambda c: c.code)
 
 
-
 def load_sample_courses(catalog):
     catalog.add_course("CS101", "Intro to Programming", 30, 3)
     catalog.add_course("MATH101", "Calculus I", 40, 3)
     catalog.add_course("CS102", "Programming Lab", 20, 4, ["CS101"], "lab")
     catalog.add_course("CS201", "Data Structures", 25, 3, ["CS101"])
     catalog.add_course("CS301", "Algorithms", 25, 4, ["CS201", "MATH101"])
-
-
 
 
 def ask_valid(prompt, check):
@@ -244,19 +239,20 @@ def add_course_menu(catalog, instructor):
 
     catalog.add_course(code, title, capacity, credit_hours, prereqs, course_type,
                        instructor.instructor_id)
+    from sample_data import save_data
     save_data(catalog)
     print(f"Course {code} added successfully.")
 
 
 def update_course_menu(catalog, instructor):
-    course = ask_valid("Course code to update: ", catalog.get_course)  
+    course = ask_valid("Course code to update: ", catalog.get_course)
     if course.instructor_id != instructor.instructor_id:
         print("You can only update your own courses.")
         return
 
     def optional_capacity(text):
         if not text.strip():
-            return None                      
+            return None
         number = positive_number(text)
         if number < len(course.enrolled_students):
             raise ValueError(f"{len(course.enrolled_students)} students are already enrolled.")
@@ -264,7 +260,7 @@ def update_course_menu(catalog, instructor):
 
     def optional_credit_hours(text):
         if not text.strip():
-            return None                      
+            return None
         return validate_credit_hours(text)
 
     title = input("New title (Enter to keep): ").strip() or None
@@ -272,6 +268,7 @@ def update_course_menu(catalog, instructor):
     credit_hours = ask_valid("New credit hours (Enter to keep): ", optional_credit_hours)
 
     catalog.update_course(course.code, title, capacity, credit_hours=credit_hours)
+    from sample_data import save_data
     save_data(catalog)
     print(f"Course {course.code} updated.")
 
@@ -283,9 +280,10 @@ def delete_course_menu(catalog, instructor):
         return
     try:
         catalog.remove_course(course.code)
+        from sample_data import save_data
         save_data(catalog)
         print(f"Course {course.code} deleted.")
-    except ValueError as error:               
+    except ValueError as error:
         print("Error:", error)
 
 

@@ -1,5 +1,5 @@
-from people import login_student, login_instructor, register_student, add_instructor
-from courses import CourseCatalog, add_course_menu, update_course_menu, delete_course_menu
+from people import login_student, login_instructor, register_student, add_instructor, display_profiles
+from courses import CourseCatalog, add_course_menu, update_course_menu, delete_course_menu, show_course_menu
 from registration import RegistrationSystem
 from assign_grade import assign_grade
 from reports import reports, generate_grade_report, generate_gpa_report, generate_enrollment_report
@@ -14,11 +14,13 @@ def student_dashboard(student, catalog, system):
 ========================================
     1. My Profile
     2. My Schedule
-    3. Enroll in Course
-    4. Drop Course
-    5. My Grades
-    6. My GPA
-    7. Logout
+    3. Available Courses
+    4. Course Details
+    5. Enroll in Course
+    6. Drop Course
+    7. My Grades
+    8. My GPA
+    9. Logout
 ========================================''')
         choice = input("Enter your choice: ").strip()
 
@@ -28,18 +30,24 @@ def student_dashboard(student, catalog, system):
             elif choice == '2':
                 system.show_schedule(student)
             elif choice == '3':
-                system.enroll_student(student)
+                completed = system.completed_courses(student)
+                for course in catalog.get_available_courses(completed):
+                    print(f"   {course.code} - {course.title} ({course.available_seats()} seats)")
             elif choice == '4':
-                system.drop_course(student)
+                show_course_menu(catalog)
             elif choice == '5':
-                generate_grade_report(student)
+                system.enroll_student(student)
             elif choice == '6':
-                generate_gpa_report(student, catalog)
+                system.drop_course(student)
             elif choice == '7':
+                generate_grade_report(student)
+            elif choice == '8':
+                generate_gpa_report(student, catalog)
+            elif choice == '9':
                 print("Logged out.")
                 break
             else:
-                print("Invalid choice, please enter a number from 1 to 7.")
+                print("Invalid choice, please enter a number from 1 to 9.")
         except ValueError as error:
             print("Error:", error)
 
@@ -53,13 +61,14 @@ def instructor_dashboard(instructor, catalog):
 ========================================
     1. Register Student
     2. Add Instructor
-    3. Add Course
-    4. Update Course
-    5. Delete Course
-    6. My Students
-    7. Assign / Update Grade
-    8. Reports
-    9. Logout
+    3. View All Users
+    4. Add Course
+    5. Update Course
+    6. Delete Course
+    7. My Students
+    8. Assign / Update Grade
+    9. Reports
+    10. Logout
 ========================================''')
         choice = input("Enter your choice: ").strip()
 
@@ -69,22 +78,24 @@ def instructor_dashboard(instructor, catalog):
             elif choice == '2':
                 add_instructor()
             elif choice == '3':
-                add_course_menu(catalog, instructor)
+                display_profiles()
             elif choice == '4':
-                update_course_menu(catalog, instructor)
+                add_course_menu(catalog, instructor)
             elif choice == '5':
-                delete_course_menu(catalog, instructor)
+                update_course_menu(catalog, instructor)
             elif choice == '6':
-                generate_enrollment_report(catalog, instructor.instructor_id)
+                delete_course_menu(catalog, instructor)
             elif choice == '7':
-                assign_grade(instructor, catalog)
+                generate_enrollment_report(catalog, instructor.instructor_id)
             elif choice == '8':
-                reports(catalog, instructor)
+                assign_grade(instructor, catalog)
             elif choice == '9':
+                reports(catalog, instructor)
+            elif choice == '10':
                 print("Logged out.")
                 break
             else:
-                print("Invalid choice, please enter a number from 1 to 9.")
+                print("Invalid choice, please enter a number from 1 to 10.")
         except ValueError as error:
             print("Error:", error)
 
