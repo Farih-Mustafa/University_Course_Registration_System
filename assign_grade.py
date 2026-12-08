@@ -54,18 +54,17 @@ def assign_grade(instructor, catalog):
     student.grades[course_code] = grade
     print(f"Grade {grade} saved for {student.name} in {course_code}.")
 
-    # ---------- tool to convert the score to points grade ----------
-def convert_to_grade_points(grade):
-    if grade >= 90:
-        return 4.0
-    elif grade >= 80:
-        return 3.0
-    elif grade >= 70:
-        return 2.0
-    elif grade >= 60:
-        return 1.0 
-    else:
+# ---------- Grade policy ----------
+def make_grade_policy(pass_mark=60):                              
+    scale = [(90, 4.0), (80, 3.0), (70, 2.0), (pass_mark, 1.0)]  
+
+    def to_points(grade):                                        
+        for minimum, points in scale:                            
+            if grade >= minimum:
+                return points
         return 0.0
-     
-        
+
+    return to_points                                              
+
+convert_to_grade_points = make_grade_policy()                            
      
